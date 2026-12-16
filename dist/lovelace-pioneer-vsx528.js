@@ -39,13 +39,16 @@ class PioneerVsx528Card extends HTMLElement {
       button:active {background:#126080}button:focus-visible,select:focus-visible,input:focus-visible {outline:2px solid #5ed6f1;outline-offset:2px}
       button:disabled {opacity:.4;cursor:default}
       #powerBtn {border-radius:50px;min-width:70px;border-color:#b78569;background:radial-gradient(circle at 40% 30%,#a55c40,#3e2220);box-shadow:0 0 12px #c76b3a44;font-weight:bold}
-      .row {margin:12px 0;flex-wrap:wrap}#sourceSelect,
+      .row {margin:12px 0;flex-wrap:wrap}/* Geschlossene Dropdowns */
+#sourceSelect,
 .fav-row select {
   background: #252a30;
   color: #8fe4ff;
   border: 1px solid #47809a;
+  color-scheme: dark;
 }
 
+/* Aufgeklappte Dropdown-Einträge */
 #sourceSelect option,
 .fav-row select option {
   background-color: #252a30;
