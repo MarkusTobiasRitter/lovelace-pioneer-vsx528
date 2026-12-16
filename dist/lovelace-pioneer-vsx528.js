@@ -40,24 +40,35 @@ class PioneerVsx528Card extends HTMLElement {
       button:disabled {opacity:.4;cursor:default}
       #powerBtn {border-radius:50px;min-width:70px;border-color:#b78569;background:radial-gradient(circle at 40% 30%,#a55c40,#3e2220);box-shadow:0 0 12px #c76b3a44;font-weight:bold}
       .row {margin:12px 0;flex-wrap:wrap}/* Geschlossene Dropdowns */
-#sourceSelect,
-.fav-row select {
-  background: #252a30;
-  color: #8fe4ff;
-  border: 1px solid #47809a;
-  color-scheme: dark;
-}
+      #sourceSelect,
+      .fav-row select {
+        background: #252a30;
+        color: #8fe4ff;
+        border: 1px solid #47809a;
+        color-scheme: dark;
+      }
+      
+      /* Aufgeklappte Dropdown-Einträge */
+      #sourceSelect option,
+      .fav-row select option {
+        background-color: #252a30;
+        color: #8fe4ff;
+      }
+      #muteBtn {
+        margin-left: 12px;
+        min-width: 90px;
+      }
+      #cancelFavBtn {
+        background: #252a30;
+        color: #aab7c2;
+        border: 1px solid #505d69;
+      }
+      
+      #cancelFavBtn:hover {
+        background: #39434d;
+        color: #ffffff;
+      }
 
-/* Aufgeklappte Dropdown-Einträge */
-#sourceSelect option,
-.fav-row select option {
-  background-color: #252a30;
-  color: #8fe4ff;
-}
-#muteBtn {
-  margin-left: 12px;
-  min-width: 90px;
-}
       .modes {margin:17px 0;flex-wrap:wrap;gap:8px}.modes button {flex:1;min-width:130px;font-size:.84rem;letter-spacing:.02em}
       .volume {justify-content:space-between;background:linear-gradient(120deg,#10181d,#242c33);padding:14px;border:1px solid #394d58;border-radius:12px;margin:14px 0;flex-wrap:wrap}
       .vol-controls {display:flex;align-items:center;gap:12px}.vol-value {min-width:56px;text-align:center;font-weight:800;color:#7fe1ff;font-size:1.15rem;font-variant-numeric:tabular-nums}
@@ -270,6 +281,7 @@ class PioneerVsx528Card extends HTMLElement {
           </select>
           <input id="favNewGenreInput" type="text" placeholder="Neues Genre (z. B. Rock)" ${genres.length ? "hidden" : ""} />
           <button class="primary" id="saveFavBtn">Speichern</button>
+          <button id="cancelFavBtn">Abbrechen</button>
           </div>
           `
         }
@@ -299,6 +311,17 @@ class PioneerVsx528Card extends HTMLElement {
           newGenreInput.hidden = genreSelect.value !== "__new__";
         };
       }
+
+      const cancelBtn = body.querySelector("#cancelFavBtn");
+      
+      if (cancelBtn) {
+        cancelBtn.onclick = () => {
+          this._favExpanded = false;
+          this._favStatus = "";
+          this._lastPlaybackKey = null;
+          this._render();
+        };
+      }      
 
       const saveBtn = body.querySelector("#saveFavBtn");
       if (saveBtn) {
