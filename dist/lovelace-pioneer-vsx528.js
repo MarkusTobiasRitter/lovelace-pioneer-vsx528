@@ -54,7 +54,10 @@ class PioneerVsx528Card extends HTMLElement {
   background-color: #252a30;
   color: #8fe4ff;
 }
-      #muteBtn {min-width:95px}
+#muteBtn {
+  margin-left: 12px;
+  min-width: 90px;
+}
       .modes {margin:17px 0;flex-wrap:wrap;gap:8px}.modes button {flex:1;min-width:130px;font-size:.84rem;letter-spacing:.02em}
       .volume {justify-content:space-between;background:linear-gradient(120deg,#10181d,#242c33);padding:14px;border:1px solid #394d58;border-radius:12px;margin:14px 0;flex-wrap:wrap}
       .vol-controls {display:flex;align-items:center;gap:12px}.vol-value {min-width:56px;text-align:center;font-weight:800;color:#7fe1ff;font-size:1.15rem;font-variant-numeric:tabular-nums}
@@ -82,8 +85,7 @@ class PioneerVsx528Card extends HTMLElement {
     </div>
 
     <div class="row">
-    <select id="sourceSelect"></select>
-    <button id="muteBtn"></button>
+      <select id="sourceSelect"></select>
     </div>
 
     <div class="modes">
@@ -95,9 +97,10 @@ class PioneerVsx528Card extends HTMLElement {
     <div class="volume">
     <span class="sub">Lautstärke</span>
     <div class="vol-controls">
-    <button class="vol-btn" id="volDownBtn" title="Leiser">−</button>
-    <span class="vol-value" id="volText">0 %</span>
-    <button class="vol-btn" id="volUpBtn" title="Lauter">+</button>
+      <button class="vol-btn" id="volDownBtn" title="Leiser">−</button>
+      <span class="vol-value" id="volText">0 %</span>
+      <button class="vol-btn" id="volUpBtn" title="Lauter">+</button>
+      <button id="muteBtn">Stumm</button>
     </div>
     </div>
 
