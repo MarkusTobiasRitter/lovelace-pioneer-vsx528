@@ -246,10 +246,17 @@ class PioneerVsx528Card extends HTMLElement {
       // Never replace the favorite form while it is open. HA can call
       // set hass repeatedly as status/metadata arrives from the receiver.
       // Preserve the actual DOM nodes (focus, select state and typed text).
-      const formOpen = this._favExpanded && body.querySelector("#favGenreSelect");
-      if (formOpen && this._formStation === station) {
+      
+      const formOpen = this._favExpanded &&
+        body.querySelector("#favGenreSelect");
+      
+      if (formOpen && this._formStation === station &&
+          !this._forcePlaybackRender) {
         return;
       }
+      
+      this._forcePlaybackRender = false;
+
       const playbackKey = JSON.stringify({station, pb, isFav, genres, expanded: !!this._favExpanded, status: this._favStatus || ""});
       if (this._lastPlaybackKey === playbackKey) return;
       this._lastPlaybackKey = playbackKey;
@@ -319,9 +326,10 @@ class PioneerVsx528Card extends HTMLElement {
           this._favExpanded = false;
           this._favStatus = "";
           this._lastPlaybackKey = null;
+          this._forcePlaybackRender = true;
           this._render();
         };
-      }      
+      }  
 
       const saveBtn = body.querySelector("#saveFavBtn");
       if (saveBtn) {
