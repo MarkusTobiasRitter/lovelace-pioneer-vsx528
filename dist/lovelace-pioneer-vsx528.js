@@ -226,30 +226,31 @@ class PioneerVsx528Card extends HTMLElement {
     const body = $("menuBody");
     const pager = $("pager");
 
+const pb = attrs.netradio_playback || {};
+const station = pb.station || "";
+
 if (
   ["02", "06"].includes(String(attrs.netradio_screen_type)) ||
   (
-    attrs.netradio_playback?.station &&
+    station &&
     (!attrs.netradio_items || attrs.netradio_items.length === 0)
   )
 ) {
-    
-    // if (attrs.netradio_screen_type === "02") {
-    //   pager.hidden = false;
-    //   $("pageInfo").textContent = "";
-    //   $("prevBtn").disabled = true;
-    //   $("nextBtn").disabled = true;
-    //   const pb = attrs.netradio_playback || {};
-    //   const station = pb.station || "";
-    //   const isFav = attrs.ytuner_is_favorite === true;
-    //   const genres = attrs.ytuner_genres || [];
+  pager.hidden = false;
+  $("pageInfo").textContent = "";
+  $("prevBtn").disabled = true;
+  $("nextBtn").disabled = true;
 
-    //   if (this._lastStation !== station) {
-    //     this._lastStation = station;
-    //     this._favExpanded = false;
-    //     this._favStatus = "";
-    //     this._lastPlaybackKey = null;
-    //   }
+  const isFav = attrs.ytuner_is_favorite === true;
+  const genres = attrs.ytuner_genres || [];
+
+  if (this._lastStation !== station) {
+    this._lastStation = station;
+    this._favExpanded = false;
+    this._favStatus = "";
+    this._lastPlaybackKey = null;
+  }
+
 
       // Never replace the favorite form while it is open. HA can call
       // set hass repeatedly as status/metadata arrives from the receiver.
